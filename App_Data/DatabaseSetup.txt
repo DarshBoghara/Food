@@ -1,0 +1,53 @@
+DATABASE SETUP REFERENCE
+--------------------------------------------------------
+This is a backup/reference file. The actual application uses FoodOrdering.accdb.
+
+Database Name: FoodOrdering.accdb
+
+TABLES AND COLUMNS:
+
+1. Admin
+   - AdminID (AutoNumber, Primary Key)
+   - Username (Short Text)
+   - Password (Short Text)
+   * Sample Data: Username='admin', Password='admin123'
+
+2. Users
+   - UserID (AutoNumber, Primary Key)
+   - Name (Short Text)
+   - Email (Short Text)
+   - Password (Short Text)
+   - Phone (Short Text)
+   - Address (Short Text)
+
+3. Category
+   - CategoryID (AutoNumber, Primary Key)
+   - CategoryName (Short Text)
+   * Sample Data: Pizza, Burger, Gujarati, Chinese, South Indian, Beverages, Desserts
+
+4. Food
+   - FoodID (AutoNumber, Primary Key)
+   - FoodName (Short Text)
+   - CategoryID (Number)
+   - Price (Currency)
+   - Description (Short Text)
+   - FoodImage (Short Text)
+   * Relationships: Category.CategoryID -> Food.CategoryID
+   * Sample Data: Margherita Pizza, Veg Burger, Paneer Pizza, Masala Dosa, Paneer Chinese, Cold Coffee, Gulab Jamun
+
+5. Orders
+   - OrderID (AutoNumber, Primary Key)
+   - UserID (Number)
+   - OrderDate (Date/Time)
+   - TotalAmount (Currency)
+   - Address (Short Text)
+   - Status (Short Text)
+   * Relationships: Users.UserID -> Orders.UserID
+
+6. OrderDetails
+   - OrderDetailID (AutoNumber, Primary Key)
+   - OrderID (Number)
+   - FoodID (Number)
+   - Quantity (Number)
+   - Price (Currency)
+   * Relationships: Orders.OrderID -> OrderDetails.OrderID, Food.FoodID -> OrderDetails.FoodID

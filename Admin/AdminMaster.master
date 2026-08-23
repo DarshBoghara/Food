@@ -1,0 +1,41 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="AdminMaster.master.cs" Inherits="AdminMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>FoodExpress Admin</title>
+    <link href="../css/Site.css" rel="stylesheet" />
+    <style>
+        .navbar { background-color: #333; }
+    </style>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="navbar">
+            <h2>FoodExpress Admin</h2>
+            <div>
+                <% if (Session["AdminUser"] != null) { %>
+                    <a href="Dashboard.aspx">Dashboard</a>
+                    <a href="Category.aspx">Categories</a>
+                    <a href="Food.aspx">Food Items</a>
+                    <a href="Orders.aspx">Orders</a>
+                    <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CausesValidation="false">Logout</asp:LinkButton>
+                <% } else { %>
+                    <a href="AdminLogin.aspx">Login</a>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="container">
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2026 FoodExpress Admin Panel.</p>
+        </div>
+    </form>
+</body>
+</html>

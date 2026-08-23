@@ -1,0 +1,42 @@
+Due to MS Access environment requirements, please create a new Microsoft Access database named "FoodOrdering.accdb" inside this folder (App_Data), and create the following tables:
+
+1. Table: Admin
+   - AdminID (AutoNumber, Primary Key)
+   - Username (Short Text)
+   - Password (Short Text)
+   * Insert one record: Username='admin', Password='admin123'
+
+2. Table: Users
+   - UserID (AutoNumber, Primary Key)
+   - Name (Short Text)
+   - Email (Short Text)
+   - Password (Short Text)
+   - Phone (Short Text)
+   - Address (Short Text)
+
+3. Table: Category
+   - CategoryID (AutoNumber, Primary Key)
+   - CategoryName (Short Text)
+
+4. Table: Food
+   - FoodID (AutoNumber, Primary Key)
+   - FoodName (Short Text)
+   - CategoryID (Number)
+   - Price (Currency or Number)
+   - Description (Short Text)
+   - FoodImage (Short Text)
+
+5. Table: Orders
+   - OrderID (AutoNumber, Primary Key)
+   - UserID (Number)
+   - OrderDate (Date/Time)
+   - TotalAmount (Currency or Number)
+   - Address (Short Text)
+   - Status (Short Text)
+
+6. Table: OrderDetails
+   - OrderDetailID (AutoNumber, Primary Key)
+   - OrderID (Number)
+   - FoodID (Number)
+   - Quantity (Number)
+   - Price (Currency or Number)
