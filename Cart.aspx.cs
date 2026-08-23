@@ -37,11 +37,11 @@ public partial class Cart : System.Web.UI.Page
                 cn.Open();
 
                 // Insert into Orders
-                string queryOrder = "insert into Orders([UserID], [OrderDate], [TotalAmount], [Status]) values(@u, @d, @t, 'Pending')";
+                string queryOrder = "insert into Orders([UserID], [OrderDate], [TotalAmount], [Status]) values(?, ?, ?, 'Pending')";
                 OleDbCommand cmdOrder = new OleDbCommand(queryOrder, cn);
-                cmdOrder.Parameters.AddWithValue("@u", Convert.ToInt32(Session["UserID"]));
-                cmdOrder.Parameters.AddWithValue("@d", DateTime.Now);
-                cmdOrder.Parameters.AddWithValue("@t", Convert.ToDecimal(grandTotal));
+                cmdOrder.Parameters.Add("@u", OleDbType.Integer).Value = Convert.ToInt32(Session["UserID"]);
+                cmdOrder.Parameters.Add("@d", OleDbType.Date).Value = DateTime.Now;
+                cmdOrder.Parameters.Add("@t", OleDbType.Currency).Value = Convert.ToDecimal(grandTotal);
                 cmdOrder.ExecuteNonQuery();
 
                 // Get last OrderID (simplified logic for MS Access)
@@ -51,12 +51,12 @@ public partial class Cart : System.Web.UI.Page
                 // Insert OrderDetails
                 foreach (DataRow row in dt.Rows)
                 {
-                    string qDetail = "insert into OrderDetails([OrderID], [FoodID], [Quantity], [Price]) values(@o, @f, @q, @p)";
+                    string qDetail = "insert into OrderDetails([OrderID], [FoodID], [Quantity], [Price]) values(?, ?, ?, ?)";
                     OleDbCommand cmdDetail = new OleDbCommand(qDetail, cn);
-                    cmdDetail.Parameters.AddWithValue("@o", orderId);
-                    cmdDetail.Parameters.AddWithValue("@f", Convert.ToInt32(row["FoodID"]));
-                    cmdDetail.Parameters.AddWithValue("@q", Convert.ToInt32(row["Quantity"]));
-                    cmdDetail.Parameters.AddWithValue("@p", Convert.ToDecimal(row["Price"]));
+                    cmdDetail.Parameters.Add("@o", OleDbType.Integer).Value = orderId;
+                    cmdDetail.Parameters.Add("@f", OleDbType.Integer).Value = Convert.ToInt32(row["FoodID"]);
+                    cmdDetail.Parameters.Add("@q", OleDbType.Integer).Value = Convert.ToInt32(row["Quantity"]);
+                    cmdDetail.Parameters.Add("@p", OleDbType.Currency).Value = Convert.ToDecimal(row["Price"]);
                     cmdDetail.ExecuteNonQuery();
                 }
 
@@ -72,6 +72,18 @@ public partial class Cart : System.Web.UI.Page
                 lblMessage.Text = "Checkout Error: " + ex.Message;
                 lblMessage.ForeColor = System.Drawing.Color.Red;
             }
+        }
+    }
+
+    protected void grdCart_RowDeleting(object sender, System.Web.UI.WebControls.GridViewDeleteEventArgs e)
+    {
+        if (Session["Cart"] != null)
+        {
+            DataTable dt = (DataTable)Session["Cart"];
+            dt.Rows.RemoveAt(e.RowIndex);
+            Session["Cart"] = dt;
+            grdCart.DataSource = dt;
+            grdCart.DataBind();
         }
     }
 }
